@@ -1,0 +1,24 @@
+# Turn off directory listings
+Options -Indexes
+
+# Make sure "/" serves index.php (normal Apache default, but we set it explicitly)
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # NEVER rewrite existing files or directories
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # ⚠️ If you previously forced everything to index.php, REMOVE that rule.
+  # Only use a front-controller if you actually need pretty routes.
+  # (Uncomment the next line only if you KNOW you need it.)
+  # RewriteRule ^ index.php [L]
+</IfModule>
+
+RewriteEngine On
+RewriteBase /
+RewriteRule ^s/([0-9]{4,10})/?$ session_landing.php?pin=$1 [L,QSA]
+
